@@ -221,3 +221,80 @@ button{cursor:pointer}
 .about-home a{display:inline-flex;gap:8px;align-items:center;background:#d1b66d;color:#173d2f;border-radius:12px;padding:10px 18px;font-weight:900}
 .foot{background:#fff;padding:30px 16px calc(30px + var(--safe-b));font-size:15px}
 @media(max-width:390px){.hdr{padding-inline:9px;gap:5px}.logo{width:47px;height:47px}.hdr-phone{display:none}.hbtn{padding-inline:4px}.brand-name{font-size:15px}.brand-tag{font-size:10px}}
+
+
+/* Abu Roqaya — reference-inspired frozen-food storefront */
+:root{--green-dark:#063f31;--green:#07513d;--maroon:#8f1d2c;--gold:#c6aa60;--cream:#f8f7ee;--line:#e8e5d8;--shadow:0 3px 14px rgba(35,39,28,.08);--r:19px}
+body{background:var(--cream);color:#292923}
+.site-header{background:#fff;border-bottom:1px solid #eeeadd;box-shadow:0 2px 9px rgba(0,0,0,.035)}
+.hdr{min-height:92px;padding:10px 18px;gap:12px}
+.brand{gap:10px;flex:1.1}
+.logo{width:62px;height:62px;border:0;background:var(--maroon);font-size:17px}
+.brand-name{font-size:clamp(17px,3.2vw,23px);font-weight:900}
+.brand-tag{font-size:clamp(11px,2.1vw,15px);color:var(--maroon);font-weight:800;line-height:1.65}
+.hdr-actions{gap:7px}
+.hdr-phone{font-size:15px;font-weight:900}
+.hbtn{font-size:13px;font-weight:800;padding:5px 8px}
+.hbtn .ic{width:28px;height:28px}
+.search-card{margin:28px 0 22px;padding:9px 10px;border-radius:22px;min-height:78px;gap:9px}
+.search-card .sicon{order:3;width:48px;height:48px;background:#f5f3e9;color:var(--maroon);border-radius:14px}
+.search-card .sicon .ic{width:25px;height:25px}
+.search-card input{order:2;font-size:clamp(16px,3vw,21px);padding:12px 10px}
+.search-card .btn-search{order:1;min-width:90px;height:54px;border-radius:16px;font-size:20px;background:var(--maroon)}
+.hero{margin-bottom:25px;border-radius:23px;box-shadow:0 5px 18px rgba(0,0,0,.09);background:#fff}
+.hero img{width:100%;height:auto;max-height:420px;object-fit:cover}
+.sec-head{margin:30px 0 15px;align-items:center}
+.sec-head h2{font-size:clamp(21px,4vw,29px);font-weight:900}
+.sec-head .more{font-size:16px;color:var(--maroon);font-weight:900}
+.cats{gap:18px;padding:8px 0 18px;scroll-padding-inline:10px}
+.cat{width:112px;font-size:16px;font-weight:900;line-height:1.35}
+.cat-img{width:104px;height:104px;border:2px solid #fff;box-shadow:0 3px 13px rgba(0,0,0,.13);background:#eee}
+.sec-head.gold{margin-top:48px}
+.sec-head.gold h2{color:#064638}
+.pgrid{gap:14px}
+.pcard{border-radius:20px;border-color:#e9e6da;box-shadow:0 3px 13px rgba(0,0,0,.07)}
+.pimg{background:#fff;aspect-ratio:1/1}
+.pimg img{object-fit:contain;padding:8px}
+.pbody{padding:12px 13px}
+.pname{font-size:16px;font-weight:900}
+.pprice b{font-size:20px;color:var(--maroon)}
+.btn-add{background:var(--maroon);border-radius:13px}
+.stepper{border-color:#d8cda9}
+.about-home{background:linear-gradient(135deg,#063f31,#0a5943);border-radius:22px}
+.foot{background:#fff;border-top:1px solid #e9e5d8}
+.bottom-nav{background:#fff;border-top:1px solid #e5e1d3;box-shadow:0 -3px 12px rgba(0,0,0,.045);padding-top:9px}
+.bottom-nav a{font-size:13px;font-weight:900}
+.bottom-nav a.on{color:var(--maroon)}
+@media(max-width:600px){
+ .hdr{min-height:86px;padding:8px 10px;gap:5px}
+ .logo{width:53px;height:53px}
+ .brand{gap:7px}
+ .brand-name{font-size:16px}
+ .brand-tag{font-size:10.5px}
+ .hdr-actions{gap:1px}
+ .hdr-phone{font-size:11px}
+ .hbtn{padding:4px 5px;font-size:10px}
+ .hbtn .ic{width:23px;height:23px}
+ .search-card{margin:25px 0 20px;min-height:66px;padding:7px}
+ .search-card .sicon{width:42px;height:42px}
+ .search-card .btn-search{min-width:72px;height:48px;font-size:17px}
+ .search-card input{font-size:16px}
+ .hero{border-radius:18px;margin-bottom:20px}
+ .sec-head{margin:26px 0 13px}
+ .cat{width:96px;font-size:14px}
+ .cat-img{width:88px;height:88px}
+ .sec-head.gold{margin-top:38px}
+ .pgrid{gap:10px}
+ .pcard{border-radius:16px}
+ .pbody{padding:9px}
+ .pname{font-size:14px}
+ .pprice b{font-size:17px}
+ .pbuy{padding:0 9px 9px}
+ .btn-add{height:41px;font-size:14px}
+}
+@media(max-width:360px){
+ .hdr-phone{display:none}
+ .brand-name{font-size:14px}
+ .brand-tag{font-size:9px}
+ .hbtn{padding-inline:3px}
+}
