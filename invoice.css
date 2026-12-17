@@ -1,0 +1,13 @@
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:#eee;margin:0;color:#111}
+#inv{max-width:760px;margin:16px auto;background:#fff;padding:28px;border:1px solid #ddd}
+.msg{text-align:center;padding:40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #073F32;padding-bottom:12px;margin-bottom:14px}
+h1{margin:0;color:#073F32;font-size:24px}.sub{color:#555;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th{background:#073F32;color:#fff;padding:8px;text-align:start}td{padding:8px;border-bottom:1px solid #ddd}
+.tot{margin-inline-start:auto;width:280px}.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .g{border-top:2px solid #C7AD68;font-weight:800;font-size:18px;margin-top:6px;padding-top:8px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:15px}
+.btns{text-align:center;margin-bottom:12px}.btns button{font:inherit;padding:8px 22px;border-radius:8px;border:0;background:#941F2D;color:#fff;font-weight:700;cursor:pointer}
+.foot{text-align:center;color:#555;margin-top:20px;font-size:13px}
+@media print{body{background:#fff}#inv{border:0;margin:0;max-width:none;padding:0}.btns{display:none}}

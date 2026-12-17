@@ -1,0 +1,40 @@
+// نقطة الدخول: يوجّه /api/* و /media/* فقط — باقي الملفات تُقدَّم من Workers Assets
+import { ApiError, json } from './lib.js';
+import { publicRoutes } from './public.js';
+import { adminPublic, adminRoutes } from './admin.js';
+import { requireAdmin } from './auth.js';
+import { serveMedia } from './media.js';
+
+const compile = (list, admin) => list.map(([method, path, handler]) => ({
+  method, handler, admin, re: new RegExp('^' + path.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'),
+}));
+const routes = [...compile(publicRoutes, false), ...compile(adminPublic, false), ...compile(adminRoutes, true)];
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    try {
+      const mm = url.pathname.match(/^\/media\/(\d+)$/);
+      if (mm && request.method === 'GET') return await serveMedia(env, request, Number(mm[1]), ctx);
+
+      if (url.pathname.startsWith('/api/')) {
+        let pathMatched = false;
+        for (const r of routes) {
+          const m = url.pathname.match(r.re);
+          if (!m) continue;
+          pathMatched = true;
+          if (r.method !== request.method) continue;
+          const session = r.admin ? await requireAdmin(env, request) : null;
+          return await r.handler({ env, request, url, ctx, params: m.groups || {}, session });
+        }
+        if (pathMatched) throw new ApiError(405, 'الطريقة غير مسموحة');
+        throw new ApiError(404, 'المسار غير موجود');
+      }
+      return env.ASSETS ? await env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
+    } catch (e) {
+      if (e instanceof ApiError) return json({ error: e.message, ...(e.extra || {}) }, e.status);
+      console.error('API error:', e?.stack || e);
+      return json({ error: 'حدث خطأ غير متوقع في الخادم. حاول مرة أخرى' }, 500);
+    }
+  },
+};

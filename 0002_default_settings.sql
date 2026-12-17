@@ -1,0 +1,21 @@
+-- إعدادات افتراضية (ليست بيانات تجريبية؛ كلها قابلة للتعديل من لوحة التحكم)
+INSERT INTO settings(key,value) VALUES
+ ('store_name','محلات طيور أبو رُقيّة'),
+ ('tagline','الطيور والدواجن واللحوم والمجمدات والمواد الغذائية'),
+ ('phone',''),
+ ('whatsapp',''),
+ ('address',''),
+ ('description','توريد الطيور والدواجن واللحوم والمجمدات والمواد الغذائية للتجار والأسر'),
+ ('privacy_policy',''),
+ ('welcome_message','أهلًا بك في محلات طيور أبو رُقيّة'),
+ ('transfer_details',''),
+ ('delivery_fee_cents','0'),
+ ('free_delivery_min_cents','0'),
+ ('min_order_cents','0'),
+ ('payment_cod','1'),
+ ('payment_cash_transfer','0'),
+ ('payment_instapay','0'),
+ ('hero_show_mobile','1'),
+ ('hero_show_desktop','1'),
+ ('logo_media_id',''),
+ ('hero_media_id','');

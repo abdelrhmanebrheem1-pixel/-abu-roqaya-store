@@ -1,0 +1,29 @@
+name = "abu-roqaya-store"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# الطلبات التي تبدأ بهذه المسارات تذهب للـ Worker، والباقي ملفات ثابتة
+run_worker_first = ["/api/*", "/media/*"]
+
+[vars]
+ADMIN_USERNAME = "admin"      # اسم مستخدم الإدارة (غيّره إن أردت)
+TZ_OFFSET_HOURS = "2"         # فرق التوقيت لتقارير اليوم/الشهر (مصر: 2 شتاءً، 3 صيفًا)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "abu-roqaya-db"
+database_id = "7ff6ec10-883b-41c2-b655-7c83269f9528"   # ليس سرًا؛ يُلصق من أمر الإنشاء
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "652c11a348784cb18a6c79dd58dba8c4"           # ليس سرًا؛ يُلصق من أمر الإنشاء
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

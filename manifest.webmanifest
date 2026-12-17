@@ -1,0 +1,12 @@
+{
+  "name": "محلات طيور أبو رُقيّة",
+  "short_name": "أبو رُقيّة",
+  "description": "الطيور والدواجن واللحوم والمجمدات والمواد الغذائية",
+  "lang": "ar", "dir": "rtl", "start_url": "/", "scope": "/", "display": "standalone",
+  "background_color": "#F7F6ED", "theme_color": "#073F32",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
