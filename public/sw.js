@@ -1,5 +1,5 @@
 // Service Worker بسيط: يخزّن ملفات الواجهة فقط. لا يخزّن /api أبدًا (الأسعار والمخزون تُجلب مباشرة).
-const CACHE = 'abu-shell-v2';
+const CACHE = 'abu-shell-v3';
 const SHELL = ['/', '/assets/store.css', '/assets/store.js', '/assets/common.js', '/manifest.webmanifest', '/icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
