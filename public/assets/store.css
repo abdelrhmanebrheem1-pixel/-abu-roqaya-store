@@ -185,3 +185,39 @@ button{cursor:pointer}
 .modal-head h3{margin:0}.modal-body{padding:16px}
 .row-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Modern grocery storefront layout */
+.home-container{padding-top:4px}
+.site-header{background:#fff;box-shadow:0 2px 14px rgba(18,49,37,.08)}
+.hdr{min-height:78px;gap:8px;padding:9px 14px}
+.brand{gap:9px}.logo{width:54px;height:54px}
+.brand-name{font-size:clamp(15px,4vw,20px);white-space:normal}
+.brand-tag{font-size:clamp(10px,2.8vw,13px)}
+.hdr-actions{gap:2px}.hdr-phone{font-size:12px}
+.hbtn{padding:5px 6px;font-size:11px}.hbtn .ic{width:24px;height:24px}
+.search-card{margin:16px 0 18px;padding:8px;border-radius:20px;gap:8px}
+.search-card .sicon{order:3;width:44px;height:44px}
+.search-card input{order:2;text-align:right;padding-inline:8px}
+.search-card .btn-search{order:1;min-width:70px;height:48px;border-radius:14px}
+.hero{border:0;border-radius:22px;box-shadow:0 7px 22px rgba(7,63,50,.12);margin-bottom:20px}
+.hero img{width:100%;height:auto;max-height:390px;object-fit:cover}
+.hero-empty{min-height:280px;border-radius:22px;padding:30px 22px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:right;background:radial-gradient(circle at 15% 10%,rgba(199,173,104,.2),transparent 36%),linear-gradient(125deg,#073f32,#0b5942 68%,#073f32);margin:0 0 20px}
+.hero-empty::after{inset:9px;border-radius:16px}
+.hero-kicker{color:#d9c17c;font-weight:800;font-size:15px;margin-bottom:6px}
+.hero-empty h2{font-size:clamp(25px,6vw,36px);line-height:1.35;color:#fff}
+.hero-empty p{font-size:clamp(15px,3.8vw,19px);line-height:1.9;max-width:680px;margin:10px 0 18px}
+.hero-cta{position:relative;z-index:1;background:#d1b66d;color:#173d2f;border-radius:13px;padding:10px 22px;font-weight:900;display:inline-flex;align-items:center;gap:8px}
+.hero-empty small{position:relative;z-index:1;margin-top:13px;color:rgba(255,255,255,.7);font-size:11px}
+.sec-head{margin:27px 0 13px}.sec-head h2{font-size:clamp(20px,5vw,25px)}
+.cats{gap:14px;padding:7px 0 15px}.cat{width:94px;font-size:14px}
+.cat-img{width:86px;height:86px;border:2px solid #fff;box-shadow:0 3px 14px rgba(0,0,0,.12)}
+.pgrid{gap:11px}.pcard{border-radius:17px;box-shadow:0 3px 15px rgba(7,63,50,.07)}
+.pimg{background:#f5f4eb}.pbody{padding:10px}.pname{font-size:15px}.pprice b{font-size:18px}
+.about-home{margin:36px 0 0;padding:28px 22px;border-radius:22px;background:linear-gradient(135deg,#073f32,#0b5942);color:#fff;text-align:right;box-shadow:var(--shadow);border:1px solid rgba(199,173,104,.6)}
+.about-home>span{color:#d6bd76;font-weight:900}
+.about-home h2{margin:8px 0 12px;font-size:25px;color:#fff}
+.about-home p{margin:0 0 18px;line-height:2;font-size:16px;color:#f2f1e9}
+.about-home a{display:inline-flex;gap:8px;align-items:center;background:#d1b66d;color:#173d2f;border-radius:12px;padding:10px 18px;font-weight:900}
+.foot{background:#fff;padding:30px 16px calc(30px + var(--safe-b));font-size:15px}
+@media(max-width:390px){.hdr{padding-inline:9px;gap:5px}.logo{width:47px;height:47px}.hdr-phone{display:none}.hbtn{padding-inline:4px}.brand-name{font-size:15px}.brand-tag{font-size:10px}}
