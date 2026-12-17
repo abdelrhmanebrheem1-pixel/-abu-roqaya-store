@@ -15,12 +15,12 @@ TZ_OFFSET_HOURS = "2"         # فرق التوقيت لتقارير اليوم/
 [[d1_databases]]
 binding = "DB"
 database_name = "abu-roqaya-db"
-database_id = "7ff6ec10-883b-41c2-b655-7c83269f9528"   # ليس سرًا؛ يُلصق من أمر الإنشاء
+database_id = "a9c745fe-af98-4da7-8360-90b7ef73e59b"   # ليس سرًا؛ يُلصق من أمر الإنشاء
 migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "MEDIA"
-id = "652c11a348784cb18a6c79dd58dba8c4"           # ليس سرًا؛ يُلصق من أمر الإنشاء
+id = "3a6d072d27854290a931977eed8b0d64"           # ليس سرًا؛ يُلصق من أمر الإنشاء
 
 [observability]
 enabled = true
