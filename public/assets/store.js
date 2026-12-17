@@ -117,7 +117,7 @@ const views = {
       <div class="empty-home-note">سيتم عرض العروض والمنتجات هنا عند إضافتها من لوحة التحكم.</div>
       <section class="about-home"><span>من نحن</span><h2>${esc(settings.store_name || 'محلات طيور أبو رُقيّة')}</h2><p>${esc(settings.description || settings.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية.')}</p>${settings.phone ? `<a href="tel:${esc(settings.phone)}">تواصل معنا ${icon('phone')}</a>` : ''}</section>
     </div>${footer()}`;
-  }
+  },
 
   async categories() {
     const { categories } = await api('/api/categories');
