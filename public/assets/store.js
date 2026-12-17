@@ -105,7 +105,6 @@ const views = {
       ${d.products?.length ? `<div class="sec-head"><h2>أحدث المنتجات</h2><a class="more" href="#/categories">تسوق الآن</a></div><div class="pgrid">${d.products.map(productCard).join('')}</div>` : ''}
       <section class="about-home"><span>من نحن</span><h2>${esc(s.store_name)}</h2><p>${esc(s.description || s.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية، مع سهولة الطلب وخدمة عملاء مميزة.')}</p><a href="tel:${esc(s.phone || '')}">تواصل معنا ${icon('phone')}</a></section>
     </div>${footer()}`;
-  }
   },
 
   async categories() {
