@@ -90,8 +90,18 @@ const waNumber = (p) => (p.startsWith('0') ? '20' + p.slice(1) : p).replace(/\D/
 // ---------- الصفحات ----------
 const views = {
   async home() {
-    const d = await api('/api/home');
-    S.settings = d.settings; renderChrome();
+    const timed = (promise, ms = 8000) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
+    let d;
+    try {
+      d = await timed(api('/api/home'));
+    } catch {
+      const [catResult, settings] = await Promise.all([
+        timed(api('/api/categories')).catch(() => ({ categories: [] })),
+        timed(api('/api/settings')).catch(() => ({}))
+      ]);
+      d = { settings, categories: catResult.categories || [], specials: [], products: [] };
+    }
+    S.settings = d.settings || {}; renderChrome();
     const s = d.settings;
     const hero = s.hero_url
       ? `<div class="hero ${s.hero_show_mobile ? '' : 'hide-m'} ${s.hero_show_desktop ? '' : 'hide-d'}"><img src="${esc(s.hero_url)}" alt="${esc(s.store_name)}" fetchpriority="high"></div>`
