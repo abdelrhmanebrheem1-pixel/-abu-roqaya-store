@@ -90,32 +90,34 @@ const waNumber = (p) => (p.startsWith('0') ? '20' + p.slice(1) : p).replace(/\D/
 // ---------- الصفحات ----------
 const views = {
   async home() {
-    const timed = (promise, ms = 8000) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
-    let d;
-    try {
-      d = await timed(api('/api/home'));
-    } catch {
-      const [catResult, settings] = await Promise.all([
-        timed(api('/api/categories')).catch(() => ({ categories: [] })),
-        timed(api('/api/settings')).catch(() => ({}))
-      ]);
-      d = { settings, categories: catResult.categories || [], specials: [], products: [] };
-    }
-    S.settings = d.settings || {}; renderChrome();
-    const s = d.settings;
-    const hero = s.hero_url
-      ? `<div class="hero ${s.hero_show_mobile ? '' : 'hide-m'} ${s.hero_show_desktop ? '' : 'hide-d'}"><img src="${esc(s.hero_url)}" alt="${esc(s.store_name)}" fetchpriority="high"></div>`
-      : `<section class="hero-empty"><span class="hero-kicker">أهلاً بكم في</span><h2>${esc(s.store_name)}</h2><p>${esc(s.welcome_message || s.tagline || 'كل احتياجاتك من الطيور والدواجن واللحوم والمجمدات في مكان واحد')}</p><a class="hero-cta" href="#/categories">ابدأ التسوق ${icon('arrow-left')}</a><small>يمكنك إضافة صورة الواجهة من لوحة التحكم في أي وقت</small></section>`;
+    const timed = (promise, ms = 6000) => Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))
+    ]);
+    const [settingsResult, categoriesResult] = await Promise.allSettled([
+      timed(api('/api/settings')),
+      timed(api('/api/categories'))
+    ]);
+    const settings = settingsResult.status === 'fulfilled' ? settingsResult.value : {};
+    const categories = categoriesResult.status === 'fulfilled' ? (categoriesResult.value.categories || []) : [];
+    S.settings = settings || {};
+    renderChrome();
+    const hero = settings.hero_url
+      ? `<div class="hero ${settings.hero_show_mobile ? '' : 'hide-m'} ${settings.hero_show_desktop ? '' : 'hide-d'}"><img src="${esc(settings.hero_url)}" alt="${esc(settings.store_name || 'واجهة المتجر')}" fetchpriority="high"></div>`
+      : `<section class="hero-empty"><span class="hero-kicker">أهلاً بكم في</span><h2>${esc(settings.store_name || 'محلات طيور أبو رُقيّة')}</h2><p>${esc(settings.welcome_message || settings.tagline || 'كل احتياجاتك من الطيور والدواجن واللحوم والمجمدات في مكان واحد')}</p><a class="hero-cta" href="#/categories">ابدأ التسوق ${icon('chevron')}</a><small>يمكنك إضافة صورة الواجهة من لوحة التحكم في أي وقت</small></section>`;
+    const cats = categories.length
+      ? `<div class="sec-head"><h2>تسوق حسب القسم</h2><a class="more" href="#/categories">عرض الكل</a></div><div class="cats">${categories.map(catCircle).join('')}</div>`
+      : emptyBox('الأقسام غير متاحة مؤقتًا', 'حاول تحديث الصفحة بعد قليل.');
     return `<div class="container home-container">
       <form class="search-card" data-form="search" role="search"><span class="sicon">${icon('search')}</span>
         <input type="search" name="q" placeholder="ابحث عن طيور، لحوم، مجمدات، مواد غذائية…" aria-label="بحث" autocomplete="off"><button class="btn-search" type="submit">بحث</button></form>
       ${hero}
-      ${d.categories.length ? `<div class="sec-head"><h2>تسوق حسب القسم</h2><a class="more" href="#/categories">عرض الكل</a></div><div class="cats">${d.categories.map(catCircle).join('')}</div>` : ''}
-      ${d.specials.length ? `<div class="sec-head gold"><h2>عروض خاصة</h2><a class="more" href="#/offers">عرض الكل</a></div><div class="pgrid">${d.specials.map(productCard).join('')}</div>` : ''}
-      ${d.products?.length ? `<div class="sec-head"><h2>أحدث المنتجات</h2><a class="more" href="#/categories">تسوق الآن</a></div><div class="pgrid">${d.products.map(productCard).join('')}</div>` : ''}
-      <section class="about-home"><span>من نحن</span><h2>${esc(s.store_name)}</h2><p>${esc(s.description || s.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية، مع سهولة الطلب وخدمة عملاء مميزة.')}</p><a href="tel:${esc(s.phone || '')}">تواصل معنا ${icon('phone')}</a></section>
+      ${cats}
+      <div class="sec-head gold"><h2>عروض خاصة</h2><a class="more" href="#/offers">عرض الكل</a></div>
+      <div class="empty-home-note">سيتم عرض العروض والمنتجات هنا عند إضافتها من لوحة التحكم.</div>
+      <section class="about-home"><span>من نحن</span><h2>${esc(settings.store_name || 'محلات طيور أبو رُقيّة')}</h2><p>${esc(settings.description || settings.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية.')}</p>${settings.phone ? `<a href="tel:${esc(settings.phone)}">تواصل معنا ${icon('phone')}</a>` : ''}</section>
     </div>${footer()}`;
-  },
+  }
 
   async categories() {
     const { categories } = await api('/api/categories');
@@ -351,7 +353,10 @@ async function route() {
   const fn = views[name || 'home'] || views.home;
   view.innerHTML = '<div class="loading">جاري التحميل…</div>';
   try {
-    const html = await fn(args, qs);
+    const html = await Promise.race([
+      fn(args, qs),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('استغرق تحميل الصفحة وقتًا أطول من اللازم. تحقق من الاتصال ثم أعد المحاولة.')), 10000))
+    ]);
     if (seq !== routeSeq) return;
     view.innerHTML = html; window.scrollTo(0, 0);
   } catch (e) {
