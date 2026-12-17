@@ -95,15 +95,17 @@ const views = {
     const s = d.settings;
     const hero = s.hero_url
       ? `<div class="hero ${s.hero_show_mobile ? '' : 'hide-m'} ${s.hero_show_desktop ? '' : 'hide-d'}"><img src="${esc(s.hero_url)}" alt="${esc(s.store_name)}" fetchpriority="high"></div>`
-      : `<div class="hero-empty"><h2>${esc(s.store_name)}</h2><p>${esc(s.welcome_message || s.tagline || '')}</p></div>`;
-    return `<div class="container">
-      <form class="search-card" data-form="search" role="search"><button class="btn-search" type="submit">بحث</button>
-        <input type="search" name="q" placeholder="ابحث عن طيور، لحوم، مجمدات، مواد غذائية…" aria-label="بحث" autocomplete="off"><span class="sicon">${icon('search')}</span></form>
+      : `<section class="hero-empty"><span class="hero-kicker">أهلاً بكم في</span><h2>${esc(s.store_name)}</h2><p>${esc(s.welcome_message || s.tagline || 'كل احتياجاتك من الطيور والدواجن واللحوم والمجمدات في مكان واحد')}</p><a class="hero-cta" href="#/categories">ابدأ التسوق ${icon('arrow-left')}</a><small>يمكنك إضافة صورة الواجهة من لوحة التحكم في أي وقت</small></section>`;
+    return `<div class="container home-container">
+      <form class="search-card" data-form="search" role="search"><span class="sicon">${icon('search')}</span>
+        <input type="search" name="q" placeholder="ابحث عن طيور، لحوم، مجمدات، مواد غذائية…" aria-label="بحث" autocomplete="off"><button class="btn-search" type="submit">بحث</button></form>
       ${hero}
       ${d.categories.length ? `<div class="sec-head"><h2>تسوق حسب القسم</h2><a class="more" href="#/categories">عرض الكل</a></div><div class="cats">${d.categories.map(catCircle).join('')}</div>` : ''}
       ${d.specials.length ? `<div class="sec-head gold"><h2>عروض خاصة</h2><a class="more" href="#/offers">عرض الكل</a></div><div class="pgrid">${d.specials.map(productCard).join('')}</div>` : ''}
-      ${!d.categories.length && !d.specials.length ? emptyBox('المتجر قيد التجهيز', 'سيتم عرض الأقسام والمنتجات هنا فور إضافتها.') : ''}
+      ${d.products?.length ? `<div class="sec-head"><h2>أحدث المنتجات</h2><a class="more" href="#/categories">تسوق الآن</a></div><div class="pgrid">${d.products.map(productCard).join('')}</div>` : ''}
+      <section class="about-home"><span>من نحن</span><h2>${esc(s.store_name)}</h2><p>${esc(s.description || s.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية، مع سهولة الطلب وخدمة عملاء مميزة.')}</p><a href="tel:${esc(s.phone || '')}">تواصل معنا ${icon('phone')}</a></section>
     </div>${footer()}`;
+  }
   },
 
   async categories() {
