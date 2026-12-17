@@ -298,3 +298,8 @@ body{background:var(--cream);color:#292923}
  .brand-tag{font-size:9px}
  .hbtn{padding-inline:3px}
 }
+
+/* Home fallback and loading safety */
+.empty-home-note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;color:#777;margin:12px 0 20px;font-weight:700}
+.hero-empty{min-height:230px}
+@media(max-width:600px){.hero-empty{min-height:205px}.home-container{padding-top:8px}.search-card{margin-top:16px}}
