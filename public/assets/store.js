@@ -329,7 +329,9 @@ async function orderView(no) {
 // ---------- القائمة الجانبية ----------
 function openDrawer() {
   const s = S.settings || {};
-  const w = $('#drawerWrap'); w.hidden = false; document.body.classList.add('no-scroll');
+  let w = $('#drawerWrap');
+  if (!w) { w = document.createElement('div'); w.id = 'drawerWrap'; document.body.append(w); }
+  w.hidden = false; document.body.classList.add('no-scroll');
   w.innerHTML = `<aside class="drawer" role="dialog" aria-label="القائمة"><div class="dh"><b style="font-size:18px">${esc(s.store_name || 'القائمة')}</b><button class="icon-btn" data-act="closedrawer" aria-label="إغلاق">${icon('x')}</button></div>
     <a href="#/">${icon('home')} الرئيسية</a><a href="#/categories">${icon('grid')} الأقسام</a><a href="#/offers">${icon('tag')} العروض الخاصة</a>
     <a href="#/cart">${icon('cart')} السلة</a><a href="#/orders">${icon('list')} طلباتي</a><a href="#/account">${icon('user')} حسابي</a>
@@ -337,7 +339,7 @@ function openDrawer() {
     ${s.whatsapp ? `<a href="https://wa.me/${esc(waNumber(s.whatsapp))}" target="_blank" rel="noopener">${icon('whatsapp')} واتساب</a>` : ''}
     <a href="#/privacy">${icon('check')} سياسة الخصوصية</a></aside>`;
 }
-const closeDrawer = () => { const w = $('#drawerWrap'); w.hidden = true; w.innerHTML = ''; if (!$('.modal-wrap')) document.body.classList.remove('no-scroll'); };
+const closeDrawer = () => { const w = $('#drawerWrap'); if (w) { w.hidden = true; w.innerHTML = ''; } if (!$('.modal-wrap')) document.body.classList.remove('no-scroll'); };
 
 // ---------- التوجيه ----------
 const NAV_OF = { '': 'home', categories: 'categories', category: 'categories', offers: 'home', search: 'search', cart: 'cart', checkout: 'cart', orders: 'orders', order: 'orders', account: '', privacy: '' };
