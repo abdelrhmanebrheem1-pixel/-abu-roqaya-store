@@ -11,10 +11,10 @@ async function listCategories(env) {
 
 export const publicRoutes = [
   ['GET', '/api/home', async ({ env }) => {
-    const [settings, categories, specials] = await Promise.all([
-      getPublicSettings(env), listCategories(env), fetchProducts(env, { special: true, limit: 24 }),
+    const [settings, categories, specials, products] = await Promise.all([
+      getPublicSettings(env), listCategories(env), fetchProducts(env, { special: true, limit: 24 }), fetchProducts(env, { limit: 12 }),
     ]);
-    return json({ settings, categories, specials });
+    return json({ settings, categories, specials, products });
   }],
   ['GET', '/api/settings', async ({ env }) => json(await getPublicSettings(env))],
   ['GET', '/api/categories', async ({ env }) => json({ categories: await listCategories(env) })],
