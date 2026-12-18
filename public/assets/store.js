@@ -22,9 +22,9 @@ function setQty(id, qty) {
 // ---------- الهيكل الثابت ----------
 function renderChrome() {
   const s = S.settings || {};
-  const name = s.store_name || 'محلات طيور أبو رُقيّة';
+  const name = s.store_name || 'طيور ودواجن حمدي بسيوني';
   const count = S.cart.length;
-  const logo = s.logo_url ? `<img src="${esc(s.logo_url)}" alt="">` : `<span>أبو<br>رُقيّة</span>`;
+  const logo = s.logo_url ? `<img src="${esc(s.logo_url)}" alt="">` : `<span>حمدي<br>بسيوني</span>`;
   $('#header').innerHTML = `<div class="hdr">
     <a class="brand" href="#/" aria-label="${esc(name)}">
       <span class="logo">${logo}</span>
@@ -104,7 +104,7 @@ const views = {
     renderChrome();
     const hero = settings.hero_url
       ? `<div class="hero ${settings.hero_show_mobile ? '' : 'hide-m'} ${settings.hero_show_desktop ? '' : 'hide-d'}"><img src="${esc(settings.hero_url)}" alt="${esc(settings.store_name || 'واجهة المتجر')}" fetchpriority="high"></div>`
-      : `<section class="hero-empty"><span class="hero-kicker">أهلاً بكم في</span><h2>${esc(settings.store_name || 'محلات طيور أبو رُقيّة')}</h2><p>${esc(settings.welcome_message || settings.tagline || 'كل احتياجاتك من الطيور والدواجن واللحوم والمجمدات في مكان واحد')}</p><a class="hero-cta" href="#/categories">ابدأ التسوق ${icon('chevron')}</a><small>يمكنك إضافة صورة الواجهة من لوحة التحكم في أي وقت</small></section>`;
+      : `<section class="hero-empty"><span class="hero-kicker">أهلاً بكم في</span><h2>${esc(settings.store_name || 'طيور ودواجن حمدي بسيوني')}</h2><p>${esc(settings.welcome_message || settings.tagline || 'كل احتياجاتك من الطيور والدواجن واللحوم والمجمدات في مكان واحد')}</p><a class="hero-cta" href="#/categories">ابدأ التسوق ${icon('chevron')}</a><small>يمكنك إضافة صورة الواجهة من لوحة التحكم في أي وقت</small></section>`;
     const cats = categories.length
       ? `<div class="sec-head"><h2>تسوق حسب القسم</h2><a class="more" href="#/categories">عرض الكل</a></div><div class="cats">${categories.map(catCircle).join('')}</div>`
       : emptyBox('الأقسام غير متاحة مؤقتًا', 'حاول تحديث الصفحة بعد قليل.');
@@ -115,7 +115,7 @@ const views = {
       ${cats}
       <div class="sec-head gold"><h2>عروض خاصة</h2><a class="more" href="#/offers">عرض الكل</a></div>
       <div class="empty-home-note">سيتم عرض العروض والمنتجات هنا عند إضافتها من لوحة التحكم.</div>
-      <section class="about-home"><span>من نحن</span><h2>${esc(settings.store_name || 'محلات طيور أبو رُقيّة')}</h2><p>${esc(settings.description || settings.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية.')}</p>${settings.phone ? `<a href="tel:${esc(settings.phone)}">تواصل معنا ${icon('phone')}</a>` : ''}</section>
+      <section class="about-home"><span>من نحن</span><h2>${esc(settings.store_name || 'طيور ودواجن حمدي بسيوني')}</h2><p>${esc(settings.description || settings.tagline || 'نوفر لكم مجموعة متنوعة من الطيور والدواجن واللحوم والمجمدات والمواد الغذائية.')}</p>${settings.phone ? `<a href="tel:${esc(settings.phone)}">تواصل معنا ${icon('phone')}</a>` : ''}</section>
     </div>${footer()}`;
   },
 

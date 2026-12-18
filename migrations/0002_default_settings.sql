@@ -1,13 +1,13 @@
 -- إعدادات افتراضية (ليست بيانات تجريبية؛ كلها قابلة للتعديل من لوحة التحكم)
 INSERT INTO settings(key,value) VALUES
- ('store_name','محلات طيور أبو رُقيّة'),
+ ('store_name','طيور ودواجن حمدي بسيوني'),
  ('tagline','الطيور والدواجن واللحوم والمجمدات والمواد الغذائية'),
  ('phone',''),
  ('whatsapp',''),
  ('address',''),
  ('description','توريد الطيور والدواجن واللحوم والمجمدات والمواد الغذائية للتجار والأسر'),
  ('privacy_policy',''),
- ('welcome_message','أهلًا بك في محلات طيور أبو رُقيّة'),
+ ('welcome_message','أهلًا بك في طيور ودواجن حمدي بسيوني'),
  ('transfer_details',''),
  ('delivery_fee_cents','0'),
  ('free_delivery_min_cents','0'),

@@ -13,8 +13,8 @@ const empty = (t, s = '') => `<div class="empty">${icon('box')}<h3>${esc(t)}</h3
 
 // ---------- الدخول ----------
 function loginView(msg = '') {
-  app.innerHTML = `<div class="login-wrap"><form class="login-card" id="lf"><div class="logo"><img src="/icons/icon-192.png" alt="شعار محلات طيور أبو رُقيّة"></div>
-    <h1>لوحة إدارة المتجر</h1><p class="s">محلات طيور أبو رُقيّة</p>
+  app.innerHTML = `<div class="login-wrap"><form class="login-card" id="lf"><div class="logo"><img src="/icons/icon-192.png" alt="شعار طيور ودواجن حمدي بسيوني"></div>
+    <h1>لوحة إدارة المتجر</h1><p class="s">طيور ودواجن حمدي بسيوني</p>
     <div class="field"><label for="u">اسم المستخدم</label><input id="u" name="username" autocomplete="username" required dir="ltr" style="text-align:right"></div>
     <div class="field"><label for="p">كلمة المرور</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
     <p class="err-inline" id="le" ${msg ? '' : 'hidden'}>${esc(msg)}</p>
