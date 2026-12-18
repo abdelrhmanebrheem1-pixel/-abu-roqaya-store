@@ -20,7 +20,7 @@ migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "MEDIA"
-id = "652c11a348784cb18a6c79dd58dba8c4"           # ليس سرًا؛ يُلصق من أمر الإنشاء
+id = "3a6d072d27854290a931977eed8b0d64"           # مساحة KV الموجودة في حساب النشر
 
 [observability]
 enabled = true
