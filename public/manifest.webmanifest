@@ -1,7 +1,7 @@
 {
   "name": "طيور ودواجن حمدي بسيوني",
   "short_name": "حمدي بسيوني",
-  "description": "الطيور والدواجن واللحوم والمجمدات والمواد الغذائية",
+  "description": "الطيور والدواجن واللحوم والمواد الغذائية",
   "lang": "ar", "dir": "rtl", "start_url": "/", "scope": "/", "display": "standalone",
   "background_color": "#F7F6ED", "theme_color": "#073F32",
   "icons": [
