@@ -5,22 +5,20 @@ compatibility_date = "2026-12-17"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-# الطلبات التي تبدأ بهذه المسارات تذهب للـ Worker، والباقي ملفات ثابتة
 run_worker_first = ["/api/*", "/media/*"]
 
 [vars]
-ADMIN_USERNAME = "admin"
 TZ_OFFSET_HOURS = "2"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "abu-roqaya-db"
-database_id = "7ff6ec10-883b-41c2-b655-7c83269f9528"
+database_id = "a9c745fe-af98-4da7-8360-90b7ef73e59b"
 migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "MEDIA"
-id = "652c11a348784cb18a6c79dd58dba8c4"
+id = "3a6d072d27854290a931977eed8b0d64"
 
 [observability]
 enabled = true
