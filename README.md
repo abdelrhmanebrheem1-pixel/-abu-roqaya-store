@@ -24,17 +24,17 @@
 
 ## 3) رفع المشروع إلى GitHub
 
-1. فك ضغط `AbuRoqaya-Store.zip`.
+1. فك ضغط `Hamdy-Basyouni-Poultry.zip`.
 2. أنشئ مستودع GitHub جديدًا، ويفضل أن يكون Private أثناء التجهيز.
-3. ارفع **محتويات** مجلد `AbuRoqaya-Store` إلى جذر المستودع، بحيث يظهر `package.json` و`wrangler.toml` في الصفحة الرئيسية للمستودع.
+3. ارفع **محتويات** مجلد `Hamdy-Basyouni-Poultry` إلى جذر المستودع، بحيث يظهر `package.json` و`wrangler.toml` في الصفحة الرئيسية للمستودع.
 4. لا ترفع `.dev.vars` أو أي ملف أسرار. ملف `.dev.vars.example` آمن كقالب فقط.
 
 ## 4) تجهيز Cloudflare
 
-تم إنشاء موردي Cloudflare التاليين على الحساب المرتبط باسم **Mafia**، وتم وضع المعرّفات الفعلية في `wrangler.toml` بالفعل:
+المشروع مرتبط بموارد Cloudflare الحالية الظاهرة في إعداد Worker، وتم الحفاظ على معرّفاتها كما هي في `wrangler.toml`:
 
-- D1: `abu-roqaya-db` — `7ff6ec10-883b-41c2-b655-7c83269f9528`
-- KV: `abu-roqaya-media` — `652c11a348784cb18a6c79dd58dba8c4`
+- D1: قاعدة الإنتاج الحالية — `a9c745fe-af98-4da7-8360-90b7ef73e59b` (لم يتم تغييرها).
+- KV: مساحة الصور الحالية — `3a6d072d27854290a931977eed8b0d64` (لم يتم تغييرها).
 
 لذلك لا تنشئهما مرة أخرى على الحساب نفسه. إذا كنت ستنقل المشروع إلى حساب Cloudflare آخر، أنشئ الموارد هناك واستبدل المعرّفات في `wrangler.toml`.
 
@@ -51,8 +51,8 @@ npx wrangler whoami
 ### في حالة نقل المشروع لحساب آخر فقط
 
 ```bash
-npx wrangler d1 create abu-roqaya-db
-npx wrangler kv namespace create abu-roqaya-media
+npx wrangler d1 create <new-database-name>
+npx wrangler kv namespace create <new-kv-name>
 ```
 
 انسخ `database_id` و`id` الناتجين، واستبدل القيم المقابلة في `wrangler.toml`. لا تضع اسم قاعدة البيانات بدل المعرّف.
