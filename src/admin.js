@@ -14,12 +14,12 @@ const id = (params) => vInt(params.id, { label: 'المعرّف', min: 1 });
 async function login({ env, request }) {
   checkOrigin(request);
   const ipKey = `login:${clientIp(request)}`;
-  if (!(await rateLimit(env, ipKey, 8, 900))) throw new ApiError(429, 'محاولات دخول كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى');
+  if (!(await rateLimit(env, ipKey, 5, 900))) throw new ApiError(429, 'محاولات دخول كثيرة. انتظر 15 دقيقة ثم حاول مرة أخرى');
   const body = await readJson(request, 5000);
   const username = typeof body.username === 'string' ? body.username.trim() : '';
   const password = typeof body.password === 'string' ? body.password : '';
   if (!env.ADMIN_PASSWORD_HASH) throw new ApiError(503, 'لم يتم ضبط كلمة مرور الإدارة بعد');
-  const expectedUser = env.ADMIN_USERNAME || 'admin';
+  const expectedUser = env.ADMIN_USER || env.ADMIN_USERNAME || 'admin';
   const passOk = await verifyPassword(password.slice(0, 200), env.ADMIN_PASSWORD_HASH);
   const userOk = timingSafeEqual(username, expectedUser);
   if (!passOk || !userOk) throw new ApiError(401, 'اسم المستخدم أو كلمة المرور غير صحيحة');
@@ -35,7 +35,7 @@ async function logout({ env, request, session }) {
 async function me({ env, request }) {
   const s = await getSession(env, request);
   if (!s) throw new ApiError(401, 'يجب تسجيل الدخول أولًا');
-  return json({ ok: true, csrf: s.csrf_token, username: env.ADMIN_USERNAME || 'admin' });
+  return json({ ok: true, csrf: s.csrf_token, username: env.ADMIN_USER || env.ADMIN_USERNAME || 'admin' });
 }
 async function stats({ env }) {
   const off = Number(env.TZ_OFFSET_HOURS ?? 2);
