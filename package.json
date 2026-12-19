@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "متجر طيور ودواجن حمدي بسيوني — Cloudflare Workers + D1 + KV",
+  "description": "بورصة الدواجن وليد عبد الحليم — منصة للمزارع والتجار وحاسبات التربية",
   "engines": {
     "node": ">=22"
   },
