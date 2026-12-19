@@ -1,5 +1,5 @@
 import { ApiError, bad, json, readJson, vStr, vInt, vNum } from './lib.js';
-const date=(v,label)=>{const s=vStr(v,{label,required:true,max:10});if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(s)||Number.isNaN(Date.parse(s+'T00:00:00Z')))throw bad(label+' غير صالح');return s};
+const date=(v,label)=>{const s=vStr(v,{label,required:true,max:10});if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number.isNaN(Date.parse(s+'T00:00:00Z')))throw bad(label+' غير صالح');return s};
 const id=p=>vInt(p.id,{min:1,label:'المعرف'});
 const cycleStatus=['planned','active','completed','archived'];
 const contentSections=['guide','video','reference','announcement'];
