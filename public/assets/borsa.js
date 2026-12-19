@@ -14,3 +14,24 @@ async function loadPlatformContent(){
  }catch(e){console.warn('تعذر تحميل محتوى المنصة',e)}
 }
 loadPlatformContent();
+
+async function loadExtraManagedSections(){
+ const types=[['video','مكتبة الفيديو'],['reference','الجداول الإرشادية'],['announcement','آخر الإعلانات']];
+ for(const [type,title] of types){
+  try{
+   const r=await fetch('/api/borsa/content?section='+type);if(!r.ok)continue;const d=await r.json();if(!d.items?.length)continue;
+   const section=document.createElement('section');section.className='wrap section managed-'+type;
+   section.innerHTML='<div class="section-head"><div><span class="eyebrow">محتوى يتم تحديثه من الإدارة</span><h2>'+title+'</h2></div></div><div class="guide-grid">'+d.items.map((x,i)=>{
+    let extra='';
+    if(type==='reference'&&x.data_json&&Array.isArray(x.data_json.columns)&&Array.isArray(x.data_json.rows)){
+     const cols=x.data_json.columns.map(c=>'<th>'+esc(c)+'</th>').join('');
+     const rows=x.data_json.rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');
+     extra='<div style="overflow:auto;margin-top:12px"><table><thead><tr>'+cols+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }
+    return '<article class="guide-card"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+esc(x.title)+'</b><small>'+esc(x.summary||'')+'</small>'+(x.body?'<p>'+esc(x.body)+'</p>':'')+extra+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+(type==='video'?'مشاهدة الفيديو ↗':'فتح المرجع ↗')+'</a>':'')+'</article>';
+   }).join('')+'</div>';
+   const target=document.querySelector('#register');if(target)target.parentNode.insertBefore(section,target);
+  }catch(e){console.warn('تعذر تحميل القسم',type,e)}
+ }
+}
+loadExtraManagedSections();
