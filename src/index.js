@@ -5,11 +5,12 @@ import { adminPublic, adminRoutes } from './admin.js';
 import { requireAdmin } from './auth.js';
 import { serveMedia } from './media.js';
 import { borsaRoutes, borsaAdminRoutes } from './borsa.js';
+import { platformPublicRoutes, platformAdminRoutes } from './platform.js';
 
 const compile = (list, admin) => list.map(([method, path, handler]) => ({
   method, handler, admin, re: new RegExp('^' + path.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'),
 }));
-const routes = [...compile(publicRoutes, false), ...compile(adminPublic, false), ...compile(borsaRoutes, false), ...compile(adminRoutes, true), ...compile(borsaAdminRoutes, true)];
+const routes = [...compile(publicRoutes, false), ...compile(adminPublic, false), ...compile(borsaRoutes, false), ...compile(platformPublicRoutes, false), ...compile(adminRoutes, true), ...compile(borsaAdminRoutes, true), ...compile(platformAdminRoutes, true)];
 
 export default {
   async fetch(request, env, ctx) {
