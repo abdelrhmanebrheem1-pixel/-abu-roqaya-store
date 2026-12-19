@@ -18,4 +18,4 @@ function contentView(){const v=$('#view');v.innerHTML=`<section class="panel"><h
  $('#cancelContent').onclick=()=>{editing=null;contentView()};
  v.onclick=async e=>{const ed=e.target.closest('[data-editcontent]'),del=e.target.closest('[data-delcontent]');if(ed){editing=items.find(x=>x.id===Number(ed.dataset.editcontent));contentView()}if(del&&confirm('حذف هذا المحتوى؟')){await api('/api/admin/borsa/content/'+del.dataset.delcontent,{method:'DELETE',csrf});await load()}}
 }
-(async()=>{try{const me=await api('/api/admin/me');csrf=me.csrf;shell();load()}catch{app.innerHTML='<section class="panel"><h2>تسجيل الدخول مطلوب</h2><p>سجّل الدخول أولًا إلى لوحة الإدارة.</p><a href="/admin/">فتح لوحة الإدارة</a></section>'}})();
+(async()=>{try{const me=await api('/api/admin/me');csrf=me.csrf;const logout=document.querySelector('#logout');if(logout)logout.onclick=async()=>{try{await api('/api/admin/logout',{method:'POST',csrf})}catch{}location.replace('/admin/login')};shell();load()}catch{app.innerHTML='<section class="panel"><h2>تسجيل الدخول مطلوب</h2><p>سجّل الدخول أولًا إلى لوحة الإدارة.</p><a href="/admin/">فتح لوحة الإدارة</a></section>'}})();
