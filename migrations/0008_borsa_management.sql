@@ -1,5 +1,5 @@
 -- أدوات إدارة محتوى البورصة والدورات والمتابعة اليومية
-CREATE TABLE IF NOT EXISTS borsa_cycles (
+CREATE TABLE IF NOT EXISTS borsa_managed_cycles (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
  cycle_no TEXT NOT NULL DEFAULT '',
  cycle_name TEXT NOT NULL,
@@ -15,10 +15,10 @@ CREATE TABLE IF NOT EXISTS borsa_cycles (
  created_at TEXT NOT NULL DEFAULT (datetime('now')),
  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
-CREATE INDEX IF NOT EXISTS idx_borsa_cycles_status_date ON borsa_cycles(status,start_date);
+CREATE INDEX IF NOT EXISTS idx_borsa_managed_cycles_status_date ON borsa_managed_cycles(status,start_date);
 CREATE TABLE IF NOT EXISTS borsa_cycle_logs (
  id INTEGER PRIMARY KEY AUTOINCREMENT,
- cycle_id INTEGER NOT NULL REFERENCES borsa_cycles(id) ON DELETE CASCADE,
+ cycle_id INTEGER NOT NULL REFERENCES borsa_managed_cycles(id) ON DELETE CASCADE,
  log_date TEXT NOT NULL,
  age_days INTEGER NOT NULL DEFAULT 0,
  average_weight REAL NOT NULL DEFAULT 0,
