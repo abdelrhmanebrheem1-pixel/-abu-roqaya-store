@@ -24,9 +24,9 @@
 
 ## 3) رفع المشروع إلى GitHub
 
-1. فك ضغط `Hamdy-Basyouni-Poultry.zip`.
-2. أنشئ مستودع GitHub جديدًا، ويفضل أن يكون Private أثناء التجهيز.
-3. ارفع **محتويات** مجلد `Hamdy-Basyouni-Poultry` إلى جذر المستودع، بحيث يظهر `package.json` و`wrangler.toml` في الصفحة الرئيسية للمستودع.
+1. استخدم ملفات المستودع الحالية مباشرة.
+2. استخدم مستودع GitHub الحالي المرتبط بالمشروع.
+3. تأكد أن `package.json` و`wrangler.toml` موجودان في جذر المستودع.
 4. لا ترفع `.dev.vars` أو أي ملف أسرار. ملف `.dev.vars.example` آمن كقالب فقط.
 
 ## 4) تجهيز Cloudflare
