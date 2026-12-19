@@ -2,7 +2,7 @@
 import { ApiError, json } from './lib.js';
 import { publicRoutes } from './public.js';
 import { adminPublic, adminRoutes } from './admin.js';
-import { requireAdmin } from './auth.js';
+import { requireAdmin, getSession } from './auth.js';
 import { serveMedia } from './media.js';
 import { borsaRoutes, borsaAdminRoutes } from './borsa.js';
 import { platformPublicRoutes, platformAdminRoutes } from './platform.js';
@@ -19,7 +19,7 @@ export default {
       const mm = url.pathname.match(/^\/media\/(\d+)$/);
       if (mm && request.method === 'GET') return await serveMedia(env, request, Number(mm[1]), ctx);
 
-      if (url.pathname.startsWith('/api/')) {
+      if (url.pathname === '/admin' || url.pathname === '/admin/') return Response.redirect(new URL('/admin/borsa.html', url), 302);\n\n      if (url.pathname.startsWith('/admin/')) {\n        const loginPage = url.pathname === '/admin/login' || url.pathname === '/admin/login/' || url.pathname === '/admin/login.html';\n        const session = await getSession(env, request);\n        if (!session && !loginPage) return Response.redirect(new URL('/admin/login', url), 302);\n        if (session && loginPage) return Response.redirect(new URL('/admin/borsa.html', url), 302);\n        if (url.pathname === '/admin/login' || url.pathname === '/admin/login/') {\n          const loginUrl = new URL('/admin/login.html', url);\n          return env.ASSETS ? await env.ASSETS.fetch(new Request(loginUrl, request)) : new Response('Not found', { status: 404 });\n        }\n      }\n\n      if (url.pathname.startsWith('/api/')) {
         let pathMatched = false;
         for (const r of routes) {
           const m = url.pathname.match(r.re);
