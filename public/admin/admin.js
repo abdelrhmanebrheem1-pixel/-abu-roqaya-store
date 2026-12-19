@@ -13,8 +13,8 @@ const empty = (t, s = '') => `<div class="empty">${icon('box')}<h3>${esc(t)}</h3
 
 // ---------- الدخول ----------
 function loginView(msg = '') {
-  app.innerHTML = `<div class="login-wrap"><form class="login-card" id="lf"><div class="logo"><img src="/icons/icon-192.png" alt="شعار طيور ودواجن حمدي بسيوني"></div>
-    <h1>لوحة إدارة المتجر</h1><p class="s">طيور ودواجن حمدي بسيوني</p>
+  app.innerHTML = `<div class="login-wrap"><form class="login-card" id="lf"><div class="logo"><img src="/icons/icon-192.png" alt="شعار بورصة الدواجن وليد عبد الحليم"></div>
+    <h1>لوحة إدارة المنصة</h1><p class="s">بورصة الدواجن وليد عبد الحليم</p>
     <div class="field"><label for="u">اسم المستخدم</label><input id="u" name="username" autocomplete="username" required dir="ltr" style="text-align:right"></div>
     <div class="field"><label for="p">كلمة المرور</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
     <p class="err-inline" id="le" ${msg ? '' : 'hidden'}>${esc(msg)}</p>
@@ -33,7 +33,7 @@ function loginView(msg = '') {
 const TABS = [['stats', 'الإحصائيات', 'chart'], ['orders', 'الطلبات', 'list'], ['products', 'المنتجات والعروض', 'box'], ['categories', 'الأقسام', 'grid'], ['customers', 'العملاء', 'users'], ['settings', 'الإعدادات', 'gear']];
 function shell() {
   app.innerHTML = `<header class="ad-head"><div class="in"><h1>لوحة الإدارة</h1><div class="acts">
-      <a class="ghost-gold" href="/" target="_blank" rel="noopener">المتجر</a>
+      <a class="ghost-gold" href="/" target="_blank" rel="noopener">المنصة</a><a class="ghost-gold" href="/admin/borsa.html">طلبات التسجيل</a>
       <button class="ghost-gold" id="lo" aria-label="تسجيل الخروج">${icon('logout')}</button></div></div></header>
     <main class="ad-main" id="aview"></main><nav class="ad-nav" id="anav"></nav>`;
   $('#lo').addEventListener('click', async () => { if (ordersRefreshTimer) { clearInterval(ordersRefreshTimer); ordersRefreshTimer = null; } try { await call('/api/admin/logout', { method: 'POST' }); } catch { /* تجاهل */ } A.csrf = ''; loginView(); });
