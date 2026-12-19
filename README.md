@@ -165,3 +165,11 @@ npm test
 ## 11) الدعم والتعديل
 
 احتفظ بنسخة احتياطية من قاعدة D1 قبل تغييرات المخطط أو حذف بيانات الإنتاج. لا تنفذ migrations تجريبية على قاعدة الإنتاج. راجع سجل Worker Logs عند ظهور خطأ بعد النشر، ولا ترسل كلمات مرور أو API Tokens في المحادثات أو Issues العامة.
+
+## 12) النشر الحالي
+
+- الموقع المباشر: https://abu-roqaya-store.mafiareal6.workers.dev/
+- لوحة الإدارة: https://abu-roqaya-store.mafiareal6.workers.dev/admin/borsa.html
+- إدارة الدورات والمحتوى: https://abu-roqaya-store.mafiareal6.workers.dev/admin/manage.html
+
+تم ربط Worker بموارد D1 وKV الموجودة في حساب Cloudflare وتطبيق جداول المنصة. قبل استخدام تسجيل الدخول، يجب ضبط سر `ADMIN_PASSWORD_HASH` من خلال Wrangler كما هو موضح في قسم تجهيز كلمة مرور الإدارة؛ اسم المستخدم الحالي `admin`. لا تُرسل كلمة المرور أو التجزئة في Issues أو المحادثات.
