@@ -17,3 +17,21 @@ async function register({env,request}) {
 }
 async function farms({env}){const {results}=await env.DB.prepare("SELECT id,full_name,phone,farm_name,farm_address,bird_count,breed,housing_type,cycles_count,average_weight FROM borsa_registrations WHERE role='farm' AND status='approved' ORDER BY id DESC LIMIT 100").all();return json({farms:results})}
 export const borsaRoutes=[['POST','/api/borsa/register',register],['GET','/api/borsa/farms',farms]];
+
+async function adminList({env,url}) {
+ const role=url.searchParams.get('role');
+ const status=url.searchParams.get('status');
+ const where=[],bind=[];
+ if(['farm','trader'].includes(role)){where.push('role=?');bind.push(role)}
+ if(['pending','approved','rejected'].includes(status)){where.push('status=?');bind.push(status)}
+ const {results}=await env.DB.prepare(`SELECT * FROM borsa_registrations ${where.length?'WHERE '+where.join(' AND '):''} ORDER BY id DESC LIMIT 300`).bind(...bind).all();
+ return json({registrations:results});
+}
+async function adminStatus({env,request,params}) {
+ const b=await readJson(request,2000),status=b.status;
+ if(!['approved','rejected','pending'].includes(status))throw bad('حالة الطلب غير صحيحة');
+ const r=await env.DB.prepare("UPDATE borsa_registrations SET status=?,updated_at=datetime('now') WHERE id=?").bind(status,vInt(params.id,{min:1})).run();
+ if(!r.meta.changes)throw new ApiError(404,'طلب التسجيل غير موجود');
+ return json({ok:true,status});
+}
+export const borsaAdminRoutes=[['GET','/api/admin/borsa/registrations',adminList],['PATCH','/api/admin/borsa/registrations/:id',adminStatus]];
